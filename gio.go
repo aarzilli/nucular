@@ -312,7 +312,11 @@ func (mw *masterWindow) processPointerEvent(e pointer.Event) {
 		mw.ctx.Input.Mouse.Pos.Y = int(e.Position.Y)
 		mw.ctx.Input.Mouse.Delta = mw.ctx.Input.Mouse.Pos.Sub(mw.ctx.Input.Mouse.Prev)
 
-		mw.ctx.Input.Mouse.ScrollDelta += -e.Scroll.Y / 10
+		if _, ok := mw.ve.(app.WaylandViewEvent); !ok {
+			mw.ctx.Input.Mouse.ScrollDelta += -e.Scroll.Y / 10
+		} else {
+			mw.ctx.Input.Mouse.ScrollDelta += -e.Scroll.Y / 75
+		}
 	}
 }
 
