@@ -69,6 +69,8 @@ var hasX11Clipboard = false
 var clipboardMu sync.Mutex
 
 func NewMasterWindowOptions(flags WindowFlags, opt NewWindowOptions, updatefn UpdateFn) MasterWindow {
+	checkWindowSize(opt.Size)
+
 	ctx := &context{}
 	wnd := &masterWindow{}
 
