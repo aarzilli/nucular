@@ -248,12 +248,15 @@ func (mw *masterWindow) main() {
 
 			e.Frame(&mw.ops)
 
-		case app.ViewEvent:
-			mw.ve = e
+			// The icon is set after the first frame rather than on the
+			// ViewEvent, see the comment in setIcon (gio_linux.go).
 			if mw.delayedIcon != nil {
 				mw.setIcon(mw.delayedIcon)
 				mw.delayedIcon = nil
 			}
+
+		case app.ViewEvent:
+			mw.ve = e
 		}
 	}
 }
